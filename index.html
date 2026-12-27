@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>3R Lending App</title>
+  <title>RM CAPITAL</title>
 
   <!-- Browser Tab / Favicon Icons -->
   <link rel="icon" type="image/jpeg" href="rmclogo.jfif">
@@ -12,51 +12,70 @@
   <!-- iOS / Home Screen App Icon -->
   <link rel="apple-touch-icon" href="rmclogo.jfif">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="3R Lending">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="RM CAPITAL">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Android / Theme Color -->
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
 
   <!-- Link Preview Icons (Facebook, Messenger, WhatsApp, Viber, etc.) -->
-  <meta property="og:title" content="3R Lending App">
-  <meta property="og:description" content="3R Lending App Portal">
+  <meta property="og:title" content="RM CAPITAL">
+  <meta property="og:description" content="RM CAPITAL Client & Operations Portal">
   <meta property="og:image" content="rmclogo.jfif">
   <meta property="og:type" content="website">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="3R Lending App">
-  <meta name="twitter:description" content="3R Lending App Portal">
+  <meta name="twitter:title" content="RM CAPITAL">
+  <meta name="twitter:description" content="RM CAPITAL Client & Operations Portal">
   <meta name="twitter:image" content="rmclogo.jfif">
 
   <style>
+    :root {
+      --bg-primary: #ffffff;
+      --navy-950: #090f1d;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --brand-blue: #2563eb;
+      --brand-blue-hover: #1d4ed8;
+      --gold-300: #fde68a;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+      --gold-700: #b45309;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background-color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--navy-900);
     }
 
     /* Full-screen iframe */
     iframe {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
+      background: #ffffff;
       opacity: 0;
-      transform: scale(0.985);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: scale(0.992);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
     iframe.visible {
@@ -64,19 +83,21 @@
       transform: scale(1);
     }
 
-    /* Animated Splash Screen */
+    /* Professional Splash Screen */
     #splash {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.09), transparent 45%),
+        linear-gradient(160deg, #f8fafc 0%, #eef2f6 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
       overflow: hidden;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
     #splash.hide {
@@ -85,7 +106,7 @@
       pointer-events: none;
     }
 
-    /* Floating Peso Coins Layer */
+    /* Subtle Floating Peso Layer */
     .peso-layer {
       position: absolute;
       inset: 0;
@@ -96,21 +117,21 @@
 
     .peso-coin {
       position: absolute;
-      bottom: -64px;
+      bottom: -60px;
       left: var(--x, 50%);
-      width: var(--size, 38px);
-      height: var(--size, 38px);
+      width: var(--size, 34px);
+      height: var(--size, 34px);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: calc(var(--size, 38px) * 0.54);
-      color: #0f172a;
-      background: radial-gradient(circle at 30% 30%, #fef08a 0%, #f59e0b 65%, #b45309 100%);
-      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+      font-weight: 800;
+      font-size: calc(var(--size, 34px) * 0.5);
+      color: var(--navy-900);
+      background: radial-gradient(circle at 30% 30%, var(--gold-300) 0%, var(--gold-500) 68%, var(--gold-700) 100%);
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.18), inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
       opacity: 0;
-      animation: pesoFloat var(--duration, 6s) ease-in-out var(--delay, 0s) infinite;
+      animation: pesoFloat var(--duration, 6.5s) ease-in-out var(--delay, 0s) infinite;
     }
 
     @keyframes pesoFloat {
@@ -118,124 +139,186 @@
         transform: translate3d(0, 0, 0) rotateY(0deg) scale(0.85);
         opacity: 0;
       }
-      12% {
-        opacity: var(--alpha, 0.78);
+      14% {
+        opacity: var(--alpha, 0.45);
       }
       50% {
-        transform: translate3d(var(--drift, 24px), -55vh, 0) rotateY(180deg) scale(1.04);
-        opacity: var(--alpha, 0.78);
+        transform: translate3d(var(--drift, 20px), -55vh, 0) rotateY(180deg) scale(1);
+        opacity: var(--alpha, 0.45);
       }
-      88% {
-        opacity: var(--alpha, 0.78);
+      86% {
+        opacity: var(--alpha, 0.45);
       }
       100% {
-        transform: translate3d(calc(var(--drift, 24px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.92);
+        transform: translate3d(calc(var(--drift, 20px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.9);
         opacity: 0;
       }
     }
 
-    .logo-wrap,
-    .peso-badge,
-    .splash-label,
-    .splash-loader {
+    /* Center Brand Card */
+    .splash-card {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 40px 32px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.08),
+        0 2px 8px rgba(15, 23, 42, 0.04);
+      animation: cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .logo-wrap {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      margin-bottom: 18px;
     }
 
     .logo-wrap::before {
       content: "";
       position: absolute;
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      background: rgba(37, 99, 235, 0.14);
-      animation: pulseRing 1.8s ease-out infinite;
+      width: 112px;
+      height: 112px;
+      border-radius: 30px;
+      border: 1.5px solid rgba(37, 99, 235, 0.25);
+      animation: pulseRing 2s ease-out infinite;
     }
 
     .logo-wrap img {
       position: relative;
-      width: 100px;
-      height: 100px;
+      width: 92px;
+      height: 92px;
       object-fit: cover;
-      border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
       background: #ffffff;
     }
 
-    /* Spinning Peso Loading Emblem */
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.26);
+        opacity: 0;
+      }
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--navy-900);
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    .peso-status {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.045);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
     .peso-badge {
-      width: 54px;
-      height: 54px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 13px;
       font-weight: 900;
-      color: #0f172a;
-      background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #f59e0b 65%, #b45309 100%);
-      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28), inset 0 0 0 2.5px rgba(255, 255, 255, 0.6);
-      animation: pesoSpin 1.5s ease-in-out infinite;
+      color: var(--navy-900);
+      background: radial-gradient(circle at 30% 30%, var(--gold-300) 0%, var(--gold-500) 70%, var(--gold-700) 100%);
+      box-shadow: 0 3px 8px rgba(180, 83, 9, 0.25);
+      animation: pesoSpin 1.6s ease-in-out infinite;
     }
 
     @keyframes pesoSpin {
-      0%, 100% {
-        transform: rotateY(0deg) translateY(0);
-      }
-      50% {
-        transform: rotateY(180deg) translateY(-6px);
-      }
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
     }
 
     .splash-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #1e293b;
-      opacity: 0;
-      animation: fadeUp 0.5s ease 0.25s forwards;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--navy-700);
     }
 
     .splash-loader {
-      width: 150px;
-      height: 5px;
-      background: rgba(15, 23, 42, 0.1);
+      margin-top: 16px;
+      width: 180px;
+      height: 4px;
+      background: rgba(15, 23, 42, 0.08);
       border-radius: 999px;
       overflow: hidden;
-      opacity: 0;
-      animation: fadeUp 0.5s ease 0.35s forwards;
     }
 
     .splash-loader-bar {
-      width: 48%;
+      width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, #2563eb, #f59e0b);
+      background: linear-gradient(90deg, var(--brand-blue), var(--gold-500));
       border-radius: 999px;
-      animation: slideBar 1.2s ease-in-out infinite;
+      animation: slideBar 1.25s ease-in-out infinite;
     }
 
-    /* Device Download / Install Sheet */
+    @keyframes slideBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
+    }
+
+    /* Sleek Install / Download Sheet */
     #installSheet {
       position: fixed;
-      bottom: 14px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(140%);
-      width: calc(100% - 24px);
-      max-width: 470px;
-      background: #0f172a;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      padding: 14px;
+      padding: 15px 16px;
       border-radius: 18px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.34);
+      box-shadow: 0 20px 44px rgba(9, 15, 29, 0.38);
       z-index: 9000;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #installSheet.show {
@@ -246,16 +329,17 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .sheet-top img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       object-fit: cover;
       background: #ffffff;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .sheet-title {
@@ -265,145 +349,148 @@
 
     .sheet-title strong {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .sheet-title span {
       display: block;
-      font-size: 12px;
-      color: #cbd5e1;
+      font-size: 11.5px;
+      color: var(--slate-400);
+      margin-top: 1px;
     }
 
     #closeSheet {
-      background: transparent;
-      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--slate-400);
       border: none;
-      font-size: 20px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 18px;
       line-height: 1;
-      padding: 4px 6px;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    #closeSheet:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
     }
 
     .device-pills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 5px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      margin-bottom: 12px;
     }
 
     .device-btn {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 7px 6px;
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 4px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .device-btn.active,
     .device-btn:hover {
-      background: #2563eb;
-      border-color: #3b82f6;
       color: #ffffff;
+    }
+
+    .device-btn.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }
 
     .sheet-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     #guideText {
       font-size: 11.5px;
       color: #cbd5e1;
-      line-height: 1.35;
+      line-height: 1.4;
       flex: 1;
     }
 
     #primaryActionBtn {
-      background: #f59e0b;
-      color: #0f172a;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: var(--navy-950);
       border: none;
       border-radius: 10px;
-      padding: 8px 13px;
+      padding: 9px 14px;
       font-size: 12px;
       font-weight: 800;
+      letter-spacing: 0.01em;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     #primaryActionBtn:hover {
-      background: #fbbf24;
+      filter: brightness(1.05);
     }
 
-    @keyframes popIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.75) translateY(16px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+    #primaryActionBtn:active {
+      transform: scale(0.97);
     }
 
-    @keyframes pulseRing {
-      0% {
-        transform: scale(0.85);
-        opacity: 0.9;
+    @media (max-width: 380px) {
+      .splash-card {
+        padding: 30px 28px 26px;
+        width: calc(100% - 40px);
       }
-      100% {
-        transform: scale(1.45);
-        opacity: 0;
+      .sheet-actions {
+        flex-direction: column;
+        align-items: stretch;
       }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes slideBar {
-      0% {
-        transform: translateX(-100%);
-      }
-      100% {
-        transform: translateX(280%);
+      #primaryActionBtn {
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Animated Peso Splash Screen -->
+  <!-- Professional Animated Peso Splash Screen -->
   <div id="splash">
     <div class="peso-layer" aria-hidden="true">
-      <div class="peso-coin" style="--x: 7%; --size: 32px; --duration: 5.7s; --delay: 0s; --drift: 22px; --alpha: 0.72;">₱</div>
-      <div class="peso-coin" style="--x: 19%; --size: 42px; --duration: 6.8s; --delay: 0.8s; --drift: -26px; --alpha: 0.78;">₱</div>
-      <div class="peso-coin" style="--x: 33%; --size: 28px; --duration: 5.3s; --delay: 1.5s; --drift: 18px; --alpha: 0.65;">₱</div>
-      <div class="peso-coin" style="--x: 48%; --size: 44px; --duration: 6.5s; --delay: 0.4s; --drift: -20px; --alpha: 0.8;">₱</div>
-      <div class="peso-coin" style="--x: 63%; --size: 36px; --duration: 6.1s; --delay: 1.2s; --drift: 25px; --alpha: 0.72;">₱</div>
-      <div class="peso-coin" style="--x: 78%; --size: 42px; --duration: 7.1s; --delay: 0.6s; --drift: -30px; --alpha: 0.78;">₱</div>
-      <div class="peso-coin" style="--x: 91%; --size: 30px; --duration: 5.9s; --delay: 1.8s; --drift: -18px; --alpha: 0.68;">₱</div>
+      <div class="peso-coin" style="--x: 8%; --size: 30px; --duration: 6.2s; --delay: 0s; --drift: 18px; --alpha: 0.42;">₱</div>
+      <div class="peso-coin" style="--x: 20%; --size: 38px; --duration: 7.4s; --delay: 0.9s; --drift: -22px; --alpha: 0.48;">₱</div>
+      <div class="peso-coin" style="--x: 34%; --size: 26px; --duration: 5.8s; --delay: 1.6s; --drift: 16px; --alpha: 0.36;">₱</div>
+      <div class="peso-coin" style="--x: 50%; --size: 40px; --duration: 7.0s; --delay: 0.5s; --drift: -18px; --alpha: 0.45;">₱</div>
+      <div class="peso-coin" style="--x: 66%; --size: 32px; --duration: 6.5s; --delay: 1.3s; --drift: 20px; --alpha: 0.4;">₱</div>
+      <div class="peso-coin" style="--x: 80%; --size: 38px; --duration: 7.6s; --delay: 0.7s; --drift: -24px; --alpha: 0.46;">₱</div>
+      <div class="peso-coin" style="--x: 92%; --size: 28px; --duration: 6.1s; --delay: 2.0s; --drift: -15px; --alpha: 0.38;">₱</div>
     </div>
 
-    <div class="logo-wrap">
-      <img src="rmclogo.jfif" alt="3R Lending Logo">
-    </div>
-    <div class="peso-badge" aria-hidden="true">₱</div>
-    <div class="splash-label">Loading 3R Lending Portal...</div>
-    <div class="splash-loader">
-      <div class="splash-loader-bar"></div>
+    <div class="splash-card">
+      <div class="logo-wrap">
+        <img src="rmclogo.jfif" alt="RM CAPITAL Logo">
+      </div>
+      <div class="brand-name">RM CAPITAL</div>
+      <div class="brand-tagline">Secure Financial Portal</div>
+
+      <div class="peso-status">
+        <div class="peso-badge" aria-hidden="true">₱</div>
+        <div class="splash-label">Initializing Workspace...</div>
+      </div>
+
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
     </div>
   </div>
 
@@ -415,12 +502,12 @@
     allow="fullscreen">
   </iframe>
 
-  <!-- Suggested Auto-Download / Install Sheet (iOS, Android, Windows, Any Mode) -->
-  <div id="installSheet" role="dialog" aria-label="Download 3R Lending App">
+  <!-- Install / Auto-Download Sheet (Android, iOS, Windows, Any Mode) -->
+  <div id="installSheet" role="dialog" aria-label="Install RM CAPITAL">
     <div class="sheet-top">
-      <img src="rmclogo.jfif" alt="3R Lending Icon">
+      <img src="rmclogo.jfif" alt="RM CAPITAL Icon">
       <div class="sheet-title">
-        <strong>Get 3R Lending App</strong>
+        <strong>RM CAPITAL</strong>
         <span id="detectedMode">Detected: Auto</span>
       </div>
       <button id="closeSheet" type="button" aria-label="Close">&times;</button>
@@ -434,7 +521,7 @@
     </div>
 
     <div class="sheet-actions">
-      <div id="guideText">Select a device to install or download launcher.</div>
+      <div id="guideText">Select your device to install or download a quick launcher.</div>
       <button id="primaryActionBtn" type="button">Install App</button>
     </div>
   </div>
@@ -452,21 +539,21 @@
     }
 
     iframe.addEventListener('load', () => {
-      setTimeout(showApp, 900);
+      setTimeout(showApp, 850);
     });
-    setTimeout(showApp, 3500);
+    setTimeout(showApp, 3400);
 
     // Inline Web App Manifest
     const baseUrl = window.location.href.split('?')[0].split('#')[0];
     const iconUrl = new URL('rmclogo.jfif', baseUrl).href;
     const manifest = {
-      name: '3R Lending App',
-      short_name: '3R Lending',
-      description: '3R Lending App Portal',
+      name: 'RM CAPITAL',
+      short_name: 'RM CAPITAL',
+      description: 'RM CAPITAL Client & Operations Portal',
       start_url: baseUrl,
       display: 'standalone',
-      background_color: '#ffffff',
-      theme_color: '#2563eb',
+      background_color: '#f8fafc',
+      theme_color: '#0f172a',
       orientation: 'portrait',
       icons: [
         { src: iconUrl, sizes: '192x192', type: 'image/jpeg', purpose: 'any maskable' },
@@ -492,7 +579,7 @@
       } catch (e) {}
     }
 
-    // Device Detection & Auto-Download / Install Suggestions
+    // Device Detection & Auto-Download / Install Logic
     const installSheet = document.getElementById('installSheet');
     const detectedModeEl = document.getElementById('detectedMode');
     const guideText = document.getElementById('guideText');
@@ -512,22 +599,22 @@
     const modeConfig = {
       android: {
         label: 'Detected: Android',
-        text: 'Tap Install App for instant home-screen app, or download shortcut.',
+        text: 'Install as a full-screen app on your home screen, or save a launcher.',
         cta: 'Install App'
       },
       ios: {
-        label: 'Detected: iOS (iPhone/iPad)',
-        text: 'In Safari: tap Share (↑) → Add to Home Screen, or save shortcut.',
+        label: 'Detected: iOS (iPhone / iPad)',
+        text: 'In Safari, tap Share (↑) → Add to Home Screen, or save shortcut.',
         cta: 'Save Shortcut'
       },
       windows: {
         label: 'Detected: Windows PC',
-        text: 'Install as desktop app via browser prompt, or download .url launcher.',
+        text: 'Install as a desktop app via browser, or download the .url shortcut.',
         cta: 'Download .URL'
       },
       any: {
-        label: 'Detected: Any Mode / Browser',
-        text: 'Install PWA if supported, or download HTML/URL launcher file.',
+        label: 'Detected: Any Device / Browser',
+        text: 'Install directly if supported, or download a portable HTML launcher.',
         cta: 'Download App'
       }
     };
@@ -569,22 +656,21 @@
 
       if (currentMode === 'windows') {
         const urlShortcut = `[InternetShortcut]\r\nURL=${baseUrl}\r\nIconIndex=0\r\n`;
-        triggerFileDownload('3R-Lending-App.url', urlShortcut, 'text/plain');
-        guideText.textContent = 'Downloaded 3R-Lending-App.url — double-click to open as app.';
+        triggerFileDownload('RM-CAPITAL.url', urlShortcut, 'text/plain');
+        guideText.textContent = 'Downloaded RM-CAPITAL.url — double-click to launch anytime.';
         return;
       }
 
       if (currentMode === 'ios') {
         const webloc = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>${baseUrl}</string></dict></plist>`;
-        triggerFileDownload('3R-Lending-App.webloc', webloc, 'application/xml');
-        guideText.textContent = 'Saved bookmark file. For Home Screen icon, use Safari Share → Add to Home Screen.';
+        triggerFileDownload('RM-CAPITAL.webloc', webloc, 'application/xml');
+        guideText.textContent = 'Shortcut saved. For an app icon, tap Safari Share → Add to Home Screen.';
         return;
       }
 
-      // Android / Any Mode fallback launcher
-      const htmlLauncher = `<!doctype html><meta http-equiv="refresh" content="0;url=${baseUrl}"><title>3R Lending App</title><a href="${baseUrl}">Open 3R Lending App</a>`;
-      triggerFileDownload('3R-Lending-App-Launcher.html', htmlLauncher, 'text/html');
-      guideText.textContent = 'Downloaded launcher. Or use browser menu (⋮) → Install app / Add to Home screen.';
+      const htmlLauncher = `<!doctype html><meta http-equiv="refresh" content="0;url=${baseUrl}"><title>RM CAPITAL</title><a href="${baseUrl}">Open RM CAPITAL</a>`;
+      triggerFileDownload('RM-CAPITAL-Launcher.html', htmlLauncher, 'text/html');
+      guideText.textContent = 'Launcher downloaded. Or use browser menu (⋮) → Install app.';
     }
 
     deviceBtns.forEach((btn) => {
