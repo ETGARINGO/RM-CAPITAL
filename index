@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>3R Lending App</title>
+
+  <!-- Browser Tab / Favicon Icons -->
+  <link rel="icon" type="image/jpeg" href="3rlogo.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="3rlogo.jpeg">
+
+  <!-- iOS / Home Screen App Icon -->
+  <link rel="apple-touch-icon" href="3rlogo.jpeg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="3R Lending">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Android / Theme Color -->
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Link Preview Icons (Facebook, Messenger, WhatsApp, Viber, etc.) -->
+  <meta property="og:title" content="3R Lending App">
+  <meta property="og:description" content="3R Lending App Portal">
+  <meta property="og:image" content="3rlogo.jpeg">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="3R Lending App">
+  <meta name="twitter:description" content="3R Lending App Portal">
+  <meta name="twitter:image" content="3rlogo.jpeg">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: #f4f6f9;
+    }
+
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbw_IZRxtjmrUB2BD0VSW_9QC_nPnBt2Uws5WvxWS-KtITJ297ptU-tNfzywM9N46Nb5/exec"
+    allowfullscreen
+    allow="fullscreen">
+  </iframe>
+</body>
+</html>
