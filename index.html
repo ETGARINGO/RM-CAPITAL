@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
 
-  <!-- Link Preview Icons (Facebook, Messenger, WhatsApp, Viber, etc.) -->
+  <!-- Link Preview Icons -->
   <meta property="og:title" content="RM CAPITAL">
   <meta property="og:description" content="RM CAPITAL Client & Operations Portal">
   <meta property="og:image" content="rmclogo.jfif">
@@ -42,10 +42,8 @@
       --slate-400: #94a3b8;
       --slate-200: #e2e8f0;
       --brand-blue: #2563eb;
-      --brand-blue-hover: #1d4ed8;
       --gold-300: #fde68a;
       --gold-500: #f59e0b;
-      --gold-600: #d97706;
       --gold-700: #b45309;
     }
 
@@ -83,7 +81,7 @@
       transform: scale(1);
     }
 
-    /* Professional Splash Screen */
+    /* Splash Screen */
     #splash {
       position: fixed;
       inset: 0;
@@ -106,7 +104,7 @@
       pointer-events: none;
     }
 
-    /* Subtle Floating Peso Layer */
+    /* Floating Peso Coins Layer */
     .peso-layer {
       position: absolute;
       inset: 0;
@@ -135,24 +133,11 @@
     }
 
     @keyframes pesoFloat {
-      0% {
-        transform: translate3d(0, 0, 0) rotateY(0deg) scale(0.85);
-        opacity: 0;
-      }
-      14% {
-        opacity: var(--alpha, 0.45);
-      }
-      50% {
-        transform: translate3d(var(--drift, 20px), -55vh, 0) rotateY(180deg) scale(1);
-        opacity: var(--alpha, 0.45);
-      }
-      86% {
-        opacity: var(--alpha, 0.45);
-      }
-      100% {
-        transform: translate3d(calc(var(--drift, 20px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.9);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, 0, 0) rotateY(0deg) scale(0.85); opacity: 0; }
+      14% { opacity: var(--alpha, 0.45); }
+      50% { transform: translate3d(var(--drift, 20px), -55vh, 0) rotateY(180deg) scale(1); opacity: var(--alpha, 0.45); }
+      86% { opacity: var(--alpha, 0.45); }
+      100% { transform: translate3d(calc(var(--drift, 20px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.9); opacity: 0; }
     }
 
     /* Center Brand Card */
@@ -169,21 +154,13 @@
       border: 1px solid rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow:
-        0 20px 50px rgba(15, 23, 42, 0.08),
-        0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
       animation: cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .logo-wrap {
@@ -215,14 +192,8 @@
     }
 
     @keyframes pulseRing {
-      0% {
-        transform: scale(0.92);
-        opacity: 0.75;
-      }
-      100% {
-        transform: scale(1.26);
-        opacity: 0;
-      }
+      0% { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.26); opacity: 0; }
     }
 
     .brand-name {
@@ -301,45 +272,97 @@
       100% { transform: translateX(320%); }
     }
 
-    /* Sleek Install / Download Sheet */
-    #installSheet {
+    /* Floating Assist Pill (Primary View Only) */
+    #installPill {
       position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%) translateY(140%);
-      width: calc(100% - 28px);
-      max-width: 440px;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      bottom: 18px;
+      right: 18px;
+      z-index: 8900;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      padding: 15px 16px;
-      border-radius: 18px;
-      box-shadow: 0 20px 44px rgba(9, 15, 29, 0.38);
-      z-index: 9000;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 12px 28px rgba(9, 15, 29, 0.28);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
     }
 
-    #installSheet.show {
-      transform: translateX(-50%) translateY(0);
+    #installPill.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #installPill:hover {
+      background: rgba(15, 23, 42, 1);
+    }
+
+    #installPill img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+    }
+
+    #installPill span {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Clean Install Instructions Drawer (Opens on Pill Click) */
+    #installSheet {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: calc(100% - 36px);
+      max-width: 360px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: 0 24px 50px rgba(9, 15, 29, 0.42);
+      z-index: 9000;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #installSheet.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
 
     .sheet-top {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 11px;
+      margin-bottom: 14px;
     }
 
     .sheet-top img {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       object-fit: cover;
       background: #ffffff;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .sheet-title {
@@ -351,42 +374,41 @@
       display: block;
       font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .sheet-title span {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--slate-400);
       margin-top: 1px;
     }
 
     #closeSheet {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--slate-400);
       border: none;
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     #closeSheet:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
     }
 
     .device-pills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 4px;
       padding: 4px;
       background: rgba(255, 255, 255, 0.06);
       border-radius: 11px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .device-btn {
@@ -395,76 +417,114 @@
       border: none;
       border-radius: 8px;
       padding: 6px 4px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .device-btn:hover {
-      color: #ffffff;
-    }
-
     .device-btn.active {
       background: var(--brand-blue);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }
 
-    .sheet-actions {
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #e2e8f0;
+    }
+
+    .step-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.25);
+      color: #93c5fd;
+      font-size: 10.5px;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    #guideText {
-      font-size: 11.5px;
-      color: #cbd5e1;
-      line-height: 1.4;
-      flex: 1;
+    .sheet-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     #primaryActionBtn {
+      flex: 1;
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
       color: var(--navy-950);
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12px;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.01em;
       cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-
-    #primaryActionBtn:hover {
-      filter: brightness(1.05);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
     }
 
     #primaryActionBtn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
-    @media (max-width: 380px) {
+    #hideForeverBtn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #statusMsg {
+      margin-top: 9px;
+      font-size: 11px;
+      color: #93c5fd;
+      text-align: center;
+      min-height: 14px;
+    }
+
+    @media (max-width: 420px) {
       .splash-card {
         padding: 30px 28px 26px;
         width: calc(100% - 40px);
       }
-      .sheet-actions {
-        flex-direction: column;
-        align-items: stretch;
+      #installPill {
+        bottom: 14px;
+        right: 14px;
       }
-      #primaryActionBtn {
-        text-align: center;
+      #installSheet {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%) translateY(18px) scale(0.97);
+        width: calc(100% - 24px);
+      }
+      #installSheet.open {
+        transform: translateX(-50%) translateY(0) scale(1);
       }
     }
   </style>
 </head>
 <body>
-  <!-- Professional Animated Peso Splash Screen -->
+  <!-- Splash Screen -->
   <div id="splash">
     <div class="peso-layer" aria-hidden="true">
       <div class="peso-coin" style="--x: 8%; --size: 30px; --duration: 6.2s; --delay: 0s; --drift: 18px; --alpha: 0.42;">₱</div>
@@ -502,13 +562,19 @@
     allow="fullscreen">
   </iframe>
 
-  <!-- Install / Auto-Download Sheet (Android, iOS, Windows, Any Mode) -->
+  <!-- Floating Assist Pill (Primary View Only) -->
+  <button id="installPill" type="button" aria-label="Install RM CAPITAL App">
+    <img src="rmclogo.jfif" alt="">
+    <span>Get App</span>
+  </button>
+
+  <!-- Clean Install Guide Drawer -->
   <div id="installSheet" role="dialog" aria-label="Install RM CAPITAL">
     <div class="sheet-top">
       <img src="rmclogo.jfif" alt="RM CAPITAL Icon">
       <div class="sheet-title">
-        <strong>RM CAPITAL</strong>
-        <span id="detectedMode">Detected: Auto</span>
+        <strong>Install RM CAPITAL</strong>
+        <span id="detectedMode">Auto-detected device</span>
       </div>
       <button id="closeSheet" type="button" aria-label="Close">&times;</button>
     </div>
@@ -517,13 +583,16 @@
       <button class="device-btn" data-mode="android" type="button">Android</button>
       <button class="device-btn" data-mode="ios" type="button">iOS</button>
       <button class="device-btn" data-mode="windows" type="button">Windows</button>
-      <button class="device-btn" data-mode="any" type="button">Any Mode</button>
+      <button class="device-btn" data-mode="any" type="button">Other</button>
     </div>
 
-    <div class="sheet-actions">
-      <div id="guideText">Select your device to install or download a quick launcher.</div>
+    <ol class="steps-list" id="stepsList"></ol>
+
+    <div class="sheet-footer">
       <button id="primaryActionBtn" type="button">Install App</button>
+      <button id="hideForeverBtn" type="button">Hide</button>
     </div>
+    <div id="statusMsg" role="status" aria-live="polite"></div>
   </div>
 
   <script>
@@ -536,11 +605,10 @@
       revealed = true;
       splash.classList.add('hide');
       iframe.classList.add('visible');
+      maybeShowAssistPill();
     }
 
-    iframe.addEventListener('load', () => {
-      setTimeout(showApp, 850);
-    });
+    iframe.addEventListener('load', () => setTimeout(showApp, 850));
     setTimeout(showApp, 3400);
 
     // Inline Web App Manifest
@@ -579,15 +647,23 @@
       } catch (e) {}
     }
 
-    // Device Detection & Auto-Download / Install Logic
+    // Floating Assist & Install Guide (Primary Browser View Only)
+    const installPill = document.getElementById('installPill');
     const installSheet = document.getElementById('installSheet');
     const detectedModeEl = document.getElementById('detectedMode');
-    const guideText = document.getElementById('guideText');
+    const stepsList = document.getElementById('stepsList');
     const primaryActionBtn = document.getElementById('primaryActionBtn');
     const closeSheet = document.getElementById('closeSheet');
+    const hideForeverBtn = document.getElementById('hideForeverBtn');
+    const statusMsg = document.getElementById('statusMsg');
     const deviceBtns = Array.from(document.querySelectorAll('.device-btn'));
 
+    // Primary view check: hide when installed as standalone app or embedded inside another frame
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isInIframe = window.self !== window.top;
+    const isDismissed = localStorage.getItem('rmc_install_hidden') === '1';
+    const isPrimaryBrowserView = !isStandalone && !isInIframe && !isDismissed;
+
     const ua = navigator.userAgent;
     const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
     const isAndroid = /Android/i.test(ua);
@@ -599,39 +675,76 @@
     const modeConfig = {
       android: {
         label: 'Detected: Android',
-        text: 'Install as a full-screen app on your home screen, or save a launcher.',
-        cta: 'Install App'
+        cta: 'Install App',
+        steps: [
+          'Tap the button below to install directly.',
+          'Or open Chrome menu (⋮) and choose “Install app”.',
+          'Launch RM CAPITAL anytime from your Home Screen.'
+        ]
       },
       ios: {
         label: 'Detected: iOS (iPhone / iPad)',
-        text: 'In Safari, tap Share (↑) → Add to Home Screen, or save shortcut.',
-        cta: 'Save Shortcut'
+        cta: 'Save Shortcut',
+        steps: [
+          'Open this page in Safari.',
+          'Tap the Share button (↑) at the bottom bar.',
+          'Select “Add to Home Screen”, then tap “Add”.'
+        ]
       },
       windows: {
         label: 'Detected: Windows PC',
-        text: 'Install as a desktop app via browser, or download the .url shortcut.',
-        cta: 'Download .URL'
+        cta: 'Download .URL',
+        steps: [
+          'Click Install / Download .URL below.',
+          'Or click the install icon in your browser address bar.',
+          'Pin RM CAPITAL to your Desktop or Taskbar.'
+        ]
       },
       any: {
-        label: 'Detected: Any Device / Browser',
-        text: 'Install directly if supported, or download a portable HTML launcher.',
-        cta: 'Download App'
+        label: 'Detected: Any Browser / Device',
+        cta: 'Download Launcher',
+        steps: [
+          'Open your browser menu (⋮ or ⋯).',
+          'Select “Install app” or “Add to Home Screen”.',
+          'Or download the portable launcher file below.'
+        ]
       }
     };
 
-    function setMode(mode) {
+    function renderMode(mode) {
       currentMode = mode;
       const cfg = modeConfig[mode] || modeConfig.any;
       detectedModeEl.textContent = cfg.label;
-      guideText.textContent = cfg.text;
-      primaryActionBtn.textContent = (mode === 'android' && deferredPrompt) ? 'Install App' : cfg.cta;
+      primaryActionBtn.textContent = (deferredPrompt && mode !== 'ios') ? 'Install App' : cfg.cta;
+      statusMsg.textContent = '';
+
+      stepsList.innerHTML = cfg.steps
+        .map((step, i) => `<li><span class="step-num">${i + 1}</span><span>${step}</span></li>`)
+        .join('');
 
       deviceBtns.forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
     }
 
-    function triggerFileDownload(filename, content, mimeType) {
+    function maybeShowAssistPill() {
+      if (!isPrimaryBrowserView) return;
+      installPill.classList.add('show');
+    }
+
+    function openSheet() {
+      installSheet.classList.add('open');
+      installPill.classList.remove('show');
+    }
+
+    function closeSheetToPill() {
+      installSheet.classList.remove('open');
+      if (isPrimaryBrowserView && localStorage.getItem('rmc_install_hidden') !== '1') {
+        installPill.classList.add('show');
+      }
+    }
+
+    function triggerDownload(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -644,64 +757,62 @@
     }
 
     async function handlePrimaryAction() {
-      if (deferredPrompt && (currentMode === 'android' || currentMode === 'windows' || currentMode === 'any')) {
+      if (deferredPrompt && currentMode !== 'ios') {
         deferredPrompt.prompt();
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
-          installSheet.classList.remove('show');
+          installSheet.classList.remove('open');
+          installPill.classList.remove('show');
         }
         deferredPrompt = null;
         return;
       }
 
       if (currentMode === 'windows') {
-        const urlShortcut = `[InternetShortcut]\r\nURL=${baseUrl}\r\nIconIndex=0\r\n`;
-        triggerFileDownload('RM-CAPITAL.url', urlShortcut, 'text/plain');
-        guideText.textContent = 'Downloaded RM-CAPITAL.url — double-click to launch anytime.';
+        triggerDownload('RM-CAPITAL.url', `[InternetShortcut]\r\nURL=${baseUrl}\r\nIconIndex=0\r\n`, 'text/plain');
+        statusMsg.textContent = 'Downloaded RM-CAPITAL.url';
         return;
       }
 
       if (currentMode === 'ios') {
         const webloc = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>${baseUrl}</string></dict></plist>`;
-        triggerFileDownload('RM-CAPITAL.webloc', webloc, 'application/xml');
-        guideText.textContent = 'Shortcut saved. For an app icon, tap Safari Share → Add to Home Screen.';
+        triggerDownload('RM-CAPITAL.webloc', webloc, 'application/xml');
+        statusMsg.textContent = 'Saved shortcut. For icon, use Safari Share → Add to Home Screen.';
         return;
       }
 
-      const htmlLauncher = `<!doctype html><meta http-equiv="refresh" content="0;url=${baseUrl}"><title>RM CAPITAL</title><a href="${baseUrl}">Open RM CAPITAL</a>`;
-      triggerFileDownload('RM-CAPITAL-Launcher.html', htmlLauncher, 'text/html');
-      guideText.textContent = 'Launcher downloaded. Or use browser menu (⋮) → Install app.';
+      triggerDownload(
+        'RM-CAPITAL-Launcher.html',
+        `<!doctype html><meta http-equiv="refresh" content="0;url=${baseUrl}"><title>RM CAPITAL</title><a href="${baseUrl}">Open RM CAPITAL</a>`,
+        'text/html'
+      );
+      statusMsg.textContent = 'Launcher downloaded successfully.';
     }
 
-    deviceBtns.forEach((btn) => {
-      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    installPill.addEventListener('click', openSheet);
+    closeSheet.addEventListener('click', closeSheetToPill);
+    hideForeverBtn.addEventListener('click', () => {
+      localStorage.setItem('rmc_install_hidden', '1');
+      installSheet.classList.remove('open');
+      installPill.classList.remove('show');
     });
 
+    deviceBtns.forEach((btn) => btn.addEventListener('click', () => renderMode(btn.dataset.mode)));
     primaryActionBtn.addEventListener('click', handlePrimaryAction);
-
-    closeSheet.addEventListener('click', () => {
-      installSheet.classList.remove('show');
-      sessionStorage.setItem('installSheetDismissed', '1');
-    });
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      setMode(currentMode);
+      renderMode(currentMode);
     });
 
     window.addEventListener('appinstalled', () => {
-      installSheet.classList.remove('show');
+      installSheet.classList.remove('open');
+      installPill.classList.remove('show');
       deferredPrompt = null;
     });
 
-    setMode(currentMode);
-
-    if (!isStandalone && !sessionStorage.getItem('installSheetDismissed')) {
-      setTimeout(() => {
-        installSheet.classList.add('show');
-      }, 2200);
-    }
+    renderMode(currentMode);
   </script>
 </body>
 </html>
