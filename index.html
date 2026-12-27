@@ -6,11 +6,11 @@
   <title>3R Lending App</title>
 
   <!-- Browser Tab / Favicon Icons -->
-  <link rel="icon" type="image/jpeg" href="3rlogo.jpeg">
-  <link rel="shortcut icon" type="image/jpeg" href="3rlogo.jpeg">
+  <link rel="icon" type="image/jpeg" href="rmclogo.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="rmclogo.jpeg">
 
   <!-- iOS / Home Screen App Icon -->
-  <link rel="apple-touch-icon" href="3rlogo.jpeg">
+  <link rel="apple-touch-icon" href="rmclogo.jpeg">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="3R Lending">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,14 +22,14 @@
   <!-- Link Preview Icons (Facebook, Messenger, WhatsApp, Viber, etc.) -->
   <meta property="og:title" content="3R Lending App">
   <meta property="og:description" content="3R Lending App Portal">
-  <meta property="og:image" content="3rlogo.jpeg">
+  <meta property="og:image" content="rmclogo.jpeg">
   <meta property="og:type" content="website">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="3R Lending App">
-  <meta name="twitter:description" content="3R Lending App Portal">
-  <meta name="twitter:image" content="3rlogo.jpeg">
+  <meta property="og:description" content="3R Lending App Portal">
+  <meta name="twitter:image" content="rmclogo.jpeg">
 
   <style>
     * {
@@ -42,9 +42,11 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background-color: #f4f6f9;
+      background-color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
+    /* Full-screen iframe */
     iframe {
       position: fixed;
       top: 0;
@@ -52,14 +54,163 @@
       width: 100%;
       height: 100%;
       border: none;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    iframe.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Animated Splash Screen */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .logo-wrap::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.12);
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+
+    .logo-wrap img {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+    }
+
+    .splash-loader {
+      width: 120px;
+      height: 4px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.35s forwards;
+    }
+
+    .splash-loader-bar {
+      width: 45%;
+      height: 100%;
+      background: #2563eb;
+      border-radius: 999px;
+      animation: slideBar 1.2s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.75) translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideBar {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(280%);
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Animated Entrance Screen -->
+  <div id="splash">
+    <div class="logo-wrap">
+      <img src="rmclogo.jpeg" alt="3R Lending Logo">
+    </div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Full-view App -->
   <iframe
+    id="appFrame"
     src="https://script.google.com/macros/s/AKfycbw_IZRxtjmrUB2BD0VSW_9QC_nPnBt2Uws5WvxWS-KtITJ297ptU-tNfzywM9N46Nb5/exec"
     allowfullscreen
     allow="fullscreen">
   </iframe>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const iframe = document.getElementById('appFrame');
+    let revealed = false;
+
+    function showApp() {
+      if (revealed) return;
+      revealed = true;
+      splash.classList.add('hide');
+      iframe.classList.add('visible');
+    }
+
+    // Wait a moment so the entrance animation is visible, then reveal when loaded
+    iframe.addEventListener('load', () => {
+      setTimeout(showApp, 900);
+    });
+
+    // Fallback in case the iframe takes too long or blocks load event
+    setTimeout(showApp, 3500);
+  </script>
 </body>
 </html>
